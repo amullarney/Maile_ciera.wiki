@@ -7,7 +7,7 @@ The requirement to formalize associations in order to leverage the persistence f
 
 === 2 Introduction and Background
 
-Formalizing associations burdens the model developer with unnecessary work and adds clutter to the class diagram while adding no value to the xtUML abstraction. While it is appreciated that it may simply model compiler support for persistence, it seems worth some effort to be able to dispense with association formalization as a requirement for persistence support. Indeed, the Ciera documentation of persistence mentions this as a goal for the future. A current xtUML user has an expressed interest in persistence, providing stimulus to advance toward this goal.
+Formalizing associations burdens the model developer with unnecessary work and adds clutter to the class diagram while adding no value to the xtUML abstraction. While it is appreciated that it may simplify model compiler support for persistence, it seems worth some effort to be able to dispense with association formalization as a requirement for persistence support. Indeed, the Ciera documentation of persistence mentions this as a goal for the future. A current xtUML user has an expressed interest in persistence, providing stimulus to advance toward this goal.
 
 === 3 Requirements
 
