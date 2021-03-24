@@ -16,6 +16,7 @@ It must be sufficient to mark a component for persistence without any concern fo
 === 4 Analysis
 
 On initial consideration it would appear that two avenues of exploration are worthy of consideration:
+
 * Have the model compiler supply any missing referential attributes so that associations appear as formalized.
 * Modify the persistence mechanism to obviate the need for formalization of associations.
 
