@@ -27,8 +27,8 @@ Ciera currently generates private data members for each association that a class
 Each Java-rendered instance inherits an identifier of type UniqueId ( see package io.ciera.runtime.summit.types ) which is of type UUID.
 
 It is suggested that persistence of unformalized associations could be achieved by:
-* including these identifiers in the existing instance data serialization methods.
-* enhancing the existing generated batch_relate functions to retrieve and reinstate the saved 'cross-link' identifiers.
+ * including these identifiers in the existing instance data serialization methods.
+ * enhancing the existing generated batch_relate functions to retrieve and reinstate the saved 'cross-link' identifiers.
 
 In passing, it is noted that association of instances also triggers population of dedicated RelationshipSets of Relationship instances which carry identifiers of the participating instances. These relationship sets are not persisted; they are, however, recreated as associations are rebuilt when loading persisted data; their purpose is not apparent.
 
