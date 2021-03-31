@@ -28,8 +28,9 @@ Each Java-rendered instance inherits an identifier of type UniqueId ( see packag
 
 It is suggested that persistence of associations - whether formalized or not - could be achieved by:
 
- * including the private data member content in the existing instance data serialization methods.
- * enhancing the existing generated batch_relate functions to retrieve and reinstate the saved 'cross-link' private data content.
+* including the private data member content in the existing instance data serialization methods, emitting instance references as UUIDs.
+* on persistent load, recovering reference UUIDs and preserving them for subsequent resolution when instance extents are available.
+* enhancing the existing generated batch_relate functions to resolve preserved UUIDs, reinstating the saved 'cross-link' private reference data.
 
 In passing, it is noted that association of instances also triggers population of dedicated RelationshipSets of Relationship instances which carry identifiers of the participating instances. These relationship sets are not persisted; they are, however, recreated as associations are rebuilt when loading persisted data; their purpose is not apparent.
 
