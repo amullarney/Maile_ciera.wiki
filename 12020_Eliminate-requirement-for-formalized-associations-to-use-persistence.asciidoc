@@ -37,10 +37,14 @@ In passing, it is noted that association of instances also triggers population o
 === 5 Design
 
 For all but many-to-many associations it should be sufficient to serialize a reference to any participating instance on the 'one' side.
+
 For many-to-many associations with no association class, it will be necessary to emit a association table of reference pairs.
 This will likely require adding new relationship serializer/loader subtypes to Instance Serializer/Loader supertypes in tool-sql::loader.
+
 These serializer/loader instances will be constructed by iterating over related selector instances in tool-sql::transform::transformClassInstanceLoaderSerializer.
+
 The render template for selector will need to add a field definition for the UUIDs corresponding to a reference which will be fetched on load.
+
 When all class extents have been populated on load, each UUID can be resolved to a reference pointer which is used to reconstruct associations by invoking the association relate methods.
 
 
