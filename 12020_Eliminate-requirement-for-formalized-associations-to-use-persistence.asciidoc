@@ -41,7 +41,7 @@ For all but many-to-many associations it should be sufficient to serialize a ref
 For many-to-many associations with no association class, it will be necessary to emit a association table of reference pairs.
 This will likely require adding new relationship serializer/loader subtypes to Instance Serializer/Loader supertypes in tool-sql::loader.
 
-These serializer/loader instances will be constructed by iterating over related selector instances in tool-sql::transform::transformClassInstanceLoaderSerializer.
+These serializer/loader instances will be constructed by iterating over related selector instances in tool-sql::transform::transformClassInstanceLoaderSerializer as is now done for Attributes.
 
 The render template for selector will need to add a field definition for the UUIDs corresponding to a reference which will be fetched on load.
 
