@@ -28,7 +28,7 @@ Each Java-rendered instance inherits an identifier of type UniqueId ( see packag
 
 It is suggested that persistence of associations - whether formalized or not - could be achieved by:
 
-* including the private data member content in the existing instance data serialization methods, emitting instance references as UUIDs.
+* including those private data member content in the existing instance data serialization methods, emitting instance references as UUIDs.
 * on persistent load, recovering reference UUIDs and preserving them for subsequent resolution when instance extents are available.
 * enhancing the existing generated batch_relate functions to resolve preserved UUIDs, reinstating the saved 'cross-link' private reference data.
 
@@ -36,7 +36,13 @@ In passing, it is noted that association of instances also triggers population o
 
 === 5 Design
 
-TBD
+For all but many-to-many associations it should be sufficient to serialize a reference to any participating instance on the 'one' side.
+For many-to-many associations with no association class, it will be necessary to emit a association table of reference pairs.
+This will likely require adding new relationship serializer/loader subtypes to Instance Serializer/Loader supertypes in tool-sql::loader.
+These serializer/loader instances will be constructed by iterating over related selector instances in tool-sql::transform::transformClassInstanceLoaderSerializer.
+The render template for selector will need to add a field definition for the UUIDs corresponding to a reference which will be fetched on load.
+When all class extents have been populated on load, each UUID can be resolved to a reference pointer which is used to reconstruct associations by invoking the association relate methods.
+
 
 === 6 Work required
 
