@@ -17,7 +17,7 @@ It must be sufficient to mark a component for persistence without any concern fo
 
 On initial consideration it would appear that three avenues of exploration are worthy of consideration:
 
-. Have the model compiler supply any missing referential attributes so that associations appear as formalized.
+. Have the model compiler manufacture identifying and referential attributes as necessary so that associations appear as formalized to the rest of the code-generation flow.
 . Modify the persistence mechanism to obviate the need for formalization of associations.
 . Investigate 3rd-party support for Java persistence; Java Persistence API (JPA) appears interesting.
 
