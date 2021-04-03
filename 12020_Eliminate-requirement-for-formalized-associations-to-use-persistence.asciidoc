@@ -23,7 +23,7 @@ On initial consideration it would appear that three avenues of exploration are w
 
 Study of the existing persistence support mechanism indicates that the 2nd option above, may show promise.
 
-Ciera currently generates private data members for each association that a class participates in. These data members hold 'cross-links' which identify the related instances across an association. Where multiplicity dictates, these data members are declared as an instance set.
+Ciera currently generates private data members for each association that a class participates in. These data members hold references which identify the related instance(s) across an association. Where multiplicity dictates, these data members are declared as an instance set.
 Each Java-rendered instance inherits an identifier of type UniqueId ( see package io.ciera.runtime.summit.types ) which is of type UUID.
 
 It is suggested that persistence of associations - whether formalized or not - could be achieved by:
