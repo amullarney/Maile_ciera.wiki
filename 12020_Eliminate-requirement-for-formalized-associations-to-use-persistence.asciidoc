@@ -36,9 +36,11 @@ In passing, it is noted that association of instances also triggers population o
 
 === 5 Design
 
-For all but a many-to-many association without an associative class, it should be sufficient to serialize the reference produced from the Instance Selector class (i.e., the one injected into the class on the 'many' end of the association).
+For 1:M associations the reference produced from the Instance Selector class (i.e., the one injected into the class on the 'many' end of the association) is serialized.
 
-For many-to-many associations with no association class, it will be necessary to emit an association table of reference pairs.
+For M:M associations with an associative class, the references injected into the associative class are serialized.
+
+For M:M associations with no association class, it will be necessary to emit an association table of reference pairs.
 This will likely require adding new relationship serializer/loader subtypes to Instance Serializer/Loader supertypes in tool-sql::loader.
 
 These serializer/loader instances will be constructed by iterating over related selector instances in tool-sql::transform::transformClassInstanceLoaderSerializer as is now done for Attributes.
