@@ -23,22 +23,22 @@ On initial consideration it would appear that three avenues of exploration are w
 
 Study of the existing persistence support mechanism indicates that the 2nd option above, may show promise.
 
-Ciera currently generates private data members for each association that a class participates in. These data members hold references which identify the related instance(s) across an association. Where multiplicity dictates, these data members are declared as an instance set.
+From the Selector class and its subtypes, Ciera currently generates private data members for each association that a class participates in. These data members hold references which identify the related instance(s) across an association. Where multiplicity dictates, these data members are declared as an instance set.
 Each Java-rendered instance inherits an identifier of type UniqueId ( see package io.ciera.runtime.summit.types ) which is of type UUID.
 
 It is suggested that persistence of associations - whether formalized or not - could be achieved by:
 
 * including those private data member content in the existing instance data serialization methods, emitting instance references as UUIDs.
 * on persistent load, recovering reference UUIDs and preserving them for subsequent resolution when instance extents are available.
-* enhancing the existing generated batch_relate functions to resolve preserved UUIDs, reinstating the saved 'cross-link' private reference data.
+* enhancing the existing generated batch_relate functions to resolve UUID values retrieved from persistent storage to reinstate each association link.
 
-In passing, it is noted that association of instances also triggers population of dedicated RelationshipSets of Relationship instances which carry identifiers of the participating instances. These relationship sets are not persisted; they are, however, recreated as associations are rebuilt when loading persisted data; their purpose is not apparent.
+In passing, it is noted that association of instances also triggers population of dedicated RelationshipSets of Relationship instances which carry identifiers of the participating instances. These relationship sets are not persisted; they are, however, recreated as association links are rebuilt when loading persisted data; their purpose is not apparent.
 
 === 5 Design
 
-For all but many-to-many associations it should be sufficient to serialize a reference to any participating instance on the 'one' side.
+For all but a many-to-many association without an associative class, it should be sufficient to serialize the reference produced from the Instance Selector class (i.e., the one injected into the class on the 'many' end of the association).
 
-For many-to-many associations with no association class, it will be necessary to emit a association table of reference pairs.
+For many-to-many associations with no association class, it will be necessary to emit an association table of reference pairs.
 This will likely require adding new relationship serializer/loader subtypes to Instance Serializer/Loader supertypes in tool-sql::loader.
 
 These serializer/loader instances will be constructed by iterating over related selector instances in tool-sql::transform::transformClassInstanceLoaderSerializer as is now done for Attributes.
