@@ -41,7 +41,8 @@ For 1:M associations the reference produced from the Instance Selector class (i.
 For M:M associations with an associative class, the references injected into the associative class are serialized.
 
 For M:M associations with no association class, it will be necessary to emit an association table of reference pairs.
-This will likely require adding new relationship serializer/loader subtypes to Instance Serializer/Loader supertypes in tool-sql::loader.
+
+Support for serializing this association data will require adding new relationship serializer/loader subtypes to Instance Serializer/Loader supertypes in tool-sql::loader.
 
 These serializer/loader instances will be constructed by iterating over related selector instances in tool-sql::transform::transformClassInstanceLoaderSerializer as is now done for Attributes.
 
