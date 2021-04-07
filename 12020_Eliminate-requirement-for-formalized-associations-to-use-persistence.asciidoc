@@ -40,11 +40,15 @@ For 1:M associations the reference produced from the Instance Selector class (i.
 
 For M:M associations with an associative class, the references injected into the associative class are serialized.
 
-For M:M associations with no association class, it will be necessary to emit an association table of reference pairs.
+For M:M associations with no associative class, it will be necessary to emit an association table of reference pairs. This situation can be identified by noting the multiplicity of both form and part of Relationship, together with the absence of the reflexive 'pairing' association.
 
 Support for serializing this association data will require adding new relationship serializer/loader subtypes to Instance Serializer/Loader supertypes in tool-sql::loader.
 
 These serializer/loader instances will be constructed by iterating over related selector instances in tool-sql::transform::transformClassInstanceLoaderSerializer as is now done for Attributes.
+
+Note: to avoid redundant serialization of selectors for participants in associative relationships it is necessary that these be identifiable during the process of generating serializers.
+During transformation from the ooa metamodel, in transform::transformAssociation, associative relationships are decomposed into two instances of simple association, one each between the associative class and one of the participants. For ready identification of such cases while preparing selector serializers it is suggested that the two created instances of Relationship class [ tool-core::architecture::relationship ] be 'paired' using a reflexive association. Furthermore, the associative class should be chosen as the formalizer of each of the two associations.
+In this way, navigation from InstanceSelector can identify the cases where serialization of a selector can be omitted, knowing that the data from the associative instances will suffice to re-establish the associations.
 
 The render template for selector will need to add a field definition for the UUIDs corresponding to a reference which will be fetched on load.
 
