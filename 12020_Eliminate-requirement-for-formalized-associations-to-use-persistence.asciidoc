@@ -52,9 +52,9 @@ In this way, navigation from InstanceSelector can identify the cases where seria
 The situation of M:M without an associative class can be identified by noting the multiplicity of both form and part of Relationship, together with the absence of the reflexive 'pairing' association.
 
 
-The render template for selector will need to add a field definition for the UUIDs corresponding to a reference which will be fetched on load.
+The render template for each selector determined to be serialializable will need to add a String "attribute" member definition for the UUID corresponding to a reference which will be fetched on load.
 
-When all class extents have been populated on load, each UUID can be resolved to a reference pointer which is used to reconstruct associations by invoking the association relate methods.
+When all class extents have been populated on load, each UUID "attribute" can be resolved to a reference pointer which is used to reconstruct associations by invoking the association relate methods.
 
 
 === 6 Work required
