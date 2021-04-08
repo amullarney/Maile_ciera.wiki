@@ -42,7 +42,7 @@ For M:M associations with an associative class, the references injected into the
 
 For M:M associations with no associative class, it will be necessary to emit an association table of reference pairs.
 
-Support for serializing this association data will likely require adding new relationship serializer/loader subtypes to Instance Serializer/Loader supertypes in tool-sql::loader. The M:M non-associative cases will require creation of a new table, which is not directly associated with any class, for each case. This seems to require additional association serializer/loader classes to be augment the Population Loader class in tool-sql::loader.
+Support for serializing this association data will likely require adding new relationship serializer/loader subtypes to Instance Serializer/Loader supertypes in tool-sql::loader. The M:M non-associative cases will require creation of a new table, which is not directly associated with any class, for each case. This seems to require additional non-class-specific association serializer/loader classes to be augment the Population Loader class in tool-sql::loader.
 
 These serializer/loader instances will be constructed by iterating over related selector instances in tool-sql::transform::transformClassInstanceLoaderSerializer as is now done for Attributes. While the sources are named 'selectors', they are actually generated attributes of a class and so it is reasonable to include their serializers/loaders as additional to those for attributes.
 
