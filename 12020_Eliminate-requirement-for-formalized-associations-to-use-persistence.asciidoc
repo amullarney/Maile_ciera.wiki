@@ -51,7 +51,9 @@ For M:M associations with no associative class, it will be necessary to emit an 
 
 Support for serializing this association data will require adding an Association serializer/loader class as a peer of Population Loader in tool-sql::loader. Currently, a selector representing one 'end' of an association is marked as a 'formalizer'. It is only necessary to serialize these instances to capture sufficient data to recreate all associations. These formalizer selectors may be single valued - when a representing 1:? end of an association. They may also be multi-valued ( a set ) when representing a M:? end - which is the case for a M:M with no associative class.
 
-The serializer/loader subtype instances will be constructed by iterating over selector instances related to each Model Class instance - probably in tool-sql::transform::transformClassInstanceLoaderSerializer as is now done for Attributes. 
+The serializer/loader subtype instances will be constructed by iterating over selector instances related to each Model Class instance - probably in tool-sql::transform::transformClassInstanceLoaderSerializer as is now done for Attributes.
+
+Each of the created association serializers render functions will be invoked by tool-sql::loader::PopulationLoader.render(); the t.populationloader template will include the rendered buffers after instance data rendering.
 
 Note: to avoid redundant serialization of selectors for participants in associative relationships it is necessary that these be identifiable during the process of generating serializers. During transformation from the ooa metamodel, in transform::transformAssociation, associative relationships are decomposed into two instances of simple association, one each between the associative class and one of the participants. +
 For ready identification of such cases while preparing selector serializers it is suggested that the two created instances of Relationship class [ tool-core::architecture::relationship ] be 'paired' using a reflexive association. Furthermore, the associative class should be chosen as the formalizer of each of the two associations. +
