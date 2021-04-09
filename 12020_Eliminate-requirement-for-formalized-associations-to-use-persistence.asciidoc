@@ -23,16 +23,23 @@ On initial consideration it would appear that three avenues of exploration are w
 
 Study of the existing persistence support mechanism indicates that the 2nd option above, may show promise.
 
-From the Selector class and its subtypes, Ciera currently generates private data members for each association that a class participates in. These data members hold references which identify the related instance(s) across an association. Where multiplicity dictates, these data members are declared as an instance set.
-Each Java-rendered instance inherits an identifier of type UniqueId ( see package io.ciera.runtime.summit.types ) which is of type UUID.
-
-It is suggested that persistence of associations - whether formalized or not - could be achieved by:
-
-* including those private data member content in the existing instance data serialization methods, emitting instance references as UUIDs.
-* on persistent load, recovering reference UUIDs and preserving them for subsequent resolution when instance extents are available.
-* enhancing the existing generated batch_relate functions to resolve UUID values retrieved from persistent storage to reinstate each association link.
+From the Selector class and its subtypes, Ciera currently generates private data members for each association that a class participates in. These data members hold references which identify the related instance(s) across associations. Where multiplicity dictates, these data members are declared as an instance set.
 
 In passing, it is noted that association of instances also triggers population of dedicated RelationshipSets of Relationship instances which carry identifiers of the participating instances. These relationship sets are not persisted; they are, however, recreated as association links are rebuilt when loading persisted data; their purpose is not apparent.
+
+The existing support for persistence does not persist any of this information. Instead, it is required that associations to be persisted be formalized. Thus, the formalizing attributes - which appear as model instance data - are persisted as part of data serialization. It can be argued that, besides the burden of formalization, this is a co-mingling of architecture data with modeled data.
+
+If a mechanism to support appropriate serialization of the association data held in selectors were implemented, then the formalization constraint could be removed. Furthermore, it is desirable that the persistence of the architectural realization of associations be separate from persisted model instance data. It is suggested that a distinct SQL keyword be used to distinguish association data from the INSERT statements used to denote model instance data.
+
+Note that each Java-rendered instance inherits an identifier of type UniqueId ( see package io.ciera.runtime.summit.types ) which is of type UUID.
+
+So, a proposed implementation involves:
+
+* creating serializers for selector association data, using the UUIDs of referred to instances as persistent identifiers.
+* invoking these serializers to persist association data after all instance data has been persisted.
+* recovering persisted association UUID data after all instance data has been loaded.
+* enhancing the existing generated batch_relate functions to resolve UUIDs to references, reinstating each association link.
+
 
 === 5 Design
 
@@ -42,19 +49,14 @@ For M:M associations with an associative class, the references injected into the
 
 For M:M associations with no associative class, it will be necessary to emit an association table of reference pairs.
 
-Support for serializing this association data will likely require adding new relationship serializer/loader subtypes to Instance Serializer/Loader supertypes in tool-sql::loader. The M:M non-associative cases will require creation of a new table, which is not directly associated with any class, for each case. This seems to require additional non-class-specific association serializer/loader classes to be augment the Population Loader class in tool-sql::loader. [ See mention of non-associative M:M below ]. An alternative might be to construct an associative class for such associations.
+Support for serializing this association data will require adding an Association serializer/loader class as a peer of Population Loader in tool-sql::loader. Currently, a selector representing one 'end' of an association is marked as a 'formalizer'. It is only necessary to serialize these instances to capture sufficient data to recreate all associations. These formalizer selectors may be single valued - when a representing 1:? end of an association. They may also be multi-valued ( a set ) when representing a M:? end - which is the case for a M:M with no associative class.
 
-These serializer/loader instances will be constructed by iterating over related selector instances in tool-sql::transform::transformClassInstanceLoaderSerializer as is now done for Attributes. While the sources are named 'selectors', they are actually generated attributes of a class and so it is reasonable to include their serializers/loaders as additional to those for attributes.
+The serializer/loader subtype instances will be constructed by iterating over selector instances related to each Model Class instance - probably in tool-sql::transform::transformClassInstanceLoaderSerializer as is now done for Attributes. 
 
-Note: to avoid redundant serialization of selectors for participants in associative relationships it is necessary that these be identifiable during the process of generating serializers.
-During transformation from the ooa metamodel, in transform::transformAssociation, associative relationships are decomposed into two instances of simple association, one each between the associative class and one of the participants. For ready identification of such cases while preparing selector serializers it is suggested that the two created instances of Relationship class [ tool-core::architecture::relationship ] be 'paired' using a reflexive association. Furthermore, the associative class should be chosen as the formalizer of each of the two associations.
-In this way, navigation from InstanceSelector can identify the cases where serialization of a selector can be omitted, knowing that the data from the associative instances will suffice to re-establish the associations.
-The situation of M:M without an associative class can be identified by noting the multiplicity of both form and part of Relationship, together with the absence of the reflexive 'pairing' association.
+Note: to avoid redundant serialization of selectors for participants in associative relationships it is necessary that these be identifiable during the process of generating serializers. During transformation from the ooa metamodel, in transform::transformAssociation, associative relationships are decomposed into two instances of simple association, one each between the associative class and one of the participants. 
+For ready identification of such cases while preparing selector serializers it is suggested that the two created instances of Relationship class [ tool-core::architecture::relationship ] be 'paired' using a reflexive association. Furthermore, the associative class should be chosen as the formalizer of each of the two associations.
+In this way, the selectors for the associative participants will be ignored - they are not marked as formalizers. Furthermore, when the associative class selectors are chosen for serialization, the reflexive can be navigated to identify those participants allowing creation of a 3-identifier serializer to capture the complete associative relationship data
 
-
-The render template for each selector determined to be serialializable will need to add a String "attribute" member definition for the UUID corresponding to a reference which will be fetched on load.
-
-When all class extents have been populated on load, each UUID "attribute" can be resolved to a reference pointer which is used to reconstruct associations by invoking the association relate methods.
 
 
 === 6 Work required
