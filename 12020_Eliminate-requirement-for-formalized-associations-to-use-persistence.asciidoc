@@ -53,9 +53,10 @@ Support for serializing this association data will require adding an Association
 
 The serializer/loader subtype instances will be constructed by iterating over selector instances related to each Model Class instance - probably in tool-sql::transform::transformClassInstanceLoaderSerializer as is now done for Attributes. 
 
-Note: to avoid redundant serialization of selectors for participants in associative relationships it is necessary that these be identifiable during the process of generating serializers. During transformation from the ooa metamodel, in transform::transformAssociation, associative relationships are decomposed into two instances of simple association, one each between the associative class and one of the participants. 
-For ready identification of such cases while preparing selector serializers it is suggested that the two created instances of Relationship class [ tool-core::architecture::relationship ] be 'paired' using a reflexive association. Furthermore, the associative class should be chosen as the formalizer of each of the two associations.
-In this way, the selectors for the associative participants will be ignored - they are not marked as formalizers. Furthermore, when the associative class selectors are chosen for serialization, the reflexive can be navigated to identify those participants allowing creation of a 3-identifier serializer to capture the complete associative relationship data
+Note: to avoid redundant serialization of selectors for participants in associative relationships it is necessary that these be identifiable during the process of generating serializers. During transformation from the ooa metamodel, in transform::transformAssociation, associative relationships are decomposed into two instances of simple association, one each between the associative class and one of the participants. +
+For ready identification of such cases while preparing selector serializers it is suggested that the two created instances of Relationship class [ tool-core::architecture::relationship ] be 'paired' using a reflexive association. Furthermore, the associative class should be chosen as the formalizer of each of the two associations. +
+In this way, the selectors for the associative participants will be ignored - they are not marked as formalizers. Furthermore, when the associative class selectors are chosen for serialization, the reflexive can be navigated to identify those participants allowing creation of a 3-identifier serializer to capture the complete associative relationship data. +
+As both associative selectors really refer to the same association, care must be taken not to create a second redundant serializer in each case.
 
 
 
