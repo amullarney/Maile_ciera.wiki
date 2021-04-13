@@ -41,15 +41,11 @@ Clearly, a capability could be developed which would selectively generate messag
 
 === 6 Work required
 
-Elaborate on each point of the design describe how you implemented each step.
-This section breaks out the consequential work (as a numbered list) needed to
-meet the requirements specified in the Requirements section.
-
 === 7 Implementation Comments
 
 === 8 Acceptance Test
 
-It should be simple to replace the hand-coded message classes in the existing applications and validate behavior.
+The Payroll application was built with suggested markings and tested with browser clients.
 
 === 9 User Documentation
 
