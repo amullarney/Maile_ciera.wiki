@@ -63,6 +63,7 @@ The serializer/loader subtype instances will be constructed by iterating over se
 Each of the created association serializers render functions will be invoked by tool-sql::loader::PopulationLoader.render(); the t.populationloader template will include the rendered buffers after instance data rendering.
 
 The serializers will:
+
 * emit a single SQL record for a single-valued selector instance reference.
 * loop over a set-type selector, emitting multiple records with pairs of instance identifers.
 * emit a triplet of identifiers for an associative class and both participants; ordering must be preserved.
