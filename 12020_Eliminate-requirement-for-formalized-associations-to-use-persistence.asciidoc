@@ -43,6 +43,11 @@ So, a proposed implementation involves:
 
 === 5 Design
 
+Assumptions: 
+* As marking for persistence is on a component boundary it is sufficient to record a relationship number, alone, as an identifier of a relationship within the component; these numbers are unique within a component.
+* As a UniqueId value (UUID) is used to identify serialized instances, it may be used to identify participant instances when reconstructing an association.
+
+
 For 1:M associations the reference produced from the Instance Selector class (i.e., the one injected into the class on the 'many' end of the association) is serialized.
 
 For M:M associations with an associative class, the references injected into the associative class are serialized.
@@ -55,20 +60,37 @@ The serializer/loader subtype instances will be constructed by iterating over se
 
 Each of the created association serializers render functions will be invoked by tool-sql::loader::PopulationLoader.render(); the t.populationloader template will include the rendered buffers after instance data rendering.
 
+The serializers will:
+* emit a single SQL record for a single-valued selector instance reference.
+* loop over a set-type selector, emitting multiple records with pairs of instance identifers.
+* emit a triplet of identifiers for an associative class and both participants; ordering must be preserved.
+
 Note: to avoid redundant serialization of selectors for participants in associative relationships it is necessary that these be identifiable during the process of generating serializers. During transformation from the ooa metamodel, in transform::transformAssociation, associative relationships are decomposed into two instances of simple association, one each between the associative class and one of the participants. +
 For ready identification of such cases while preparing selector serializers it is suggested that the two created instances of Relationship class [ tool-core::architecture::relationship ] be 'paired' using a reflexive association. Furthermore, the associative class should be chosen as the formalizer of each of the two associations ( This is, already, the case ). +
 In this way, the selectors for the associative participants will be ignored - they are not marked as formalizers. Furthermore, when the associative class selectors are chosen for serialization, the reflexive can be navigated to identify those participants allowing creation of a 3-identifier serializer to capture the complete associative relationship data. +
-As both associative selectors really refer to the same association, care must be taken not to create a second redundant serializer in each case. [edit 4/10/21, this is not an issue if, in searching for a peer, the reflexive association is always navigated in only one direction.] +
-
+As both associative selectors really refer to the same association, care must be taken not to create a second redundant serializer in each case. This can be avoided by only proceeding with selectors which navigate to a 'peer' relationship when the reflexive is navigated in the same direction as originally formalized, and rejecting any selector which discovers a 'peer' when the reflexive is successfully traversed in the opposite direction.
 
 === 6 Work required
 
+Decide on the format of serialized association data.
+Several are proposed; as of now, proof of concept leans toward:
+* LINK Rnumber ID2 ( self_UUID, referred_to_UUID )
+* LINK Rnumber ID3 ( self(associative)_UUID, participant1_UUID, participant2_UUID )
+Recognize, thus format respects the ordering of the UUIDs.
 
+Create the serializer/loader classes and the templates their render operations will use to emit serialized data.
+Add implementation code to create the serializer/loaders and associate them with the population loader used for instance data persistence.
+Add serialization render invocations to the population loader render operation.
+Add required imports to the generated loader reflecting the need to traverse some reference sets during serialization.
 
-
-
+Enhance the SQL grammar to support the 'LINK' statement syntax [ not yet researched ].
+Generate 'relate' methods which support re-establishing the 'paired' associations which currently represent associative relationships.
+Create the method(s) which can interpret loaded SQL statements and invoke appropriate 'relate' methods.
 
 === 7 Implementation Comments
+
+Using the relationship number alone in persisted association data is canonical, and architecture-independent.
+Persisting associative data as triplets is, likewise, architecture-independent.
 
 
 === 8 Acceptance Test
