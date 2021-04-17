@@ -81,11 +81,13 @@ Several are proposed; as of now, proof of concept leans toward:
 
 Recognize, these formats respect the ordering of the UUIDs.
 
+For serialization: +
 Create the serializer/loader classes and the templates their render operations will use to emit serialized data. +
 Add implementation code to create the serializer/loaders and associate them with the population loader used for instance data persistence. +
 Add serialization render invocations to the population loader render operation. +
 Add required imports to the generated loader reflecting the need to traverse some reference sets during serialization. +
 
+For deserialization: +
 Enhance the SQL grammar to support the 'LINK' statement syntax [ not yet researched ]. +
 Generate 'relate' methods which support re-establishing the 'paired' associations which currently represent associative relationships. +
 Create the method(s) which can interpret loaded SQL statements and invoke appropriate 'relate' methods. +
