@@ -43,7 +43,8 @@ So, a proposed implementation involves:
 
 === 5 Design
 
-Assumptions: 
+Assumptions:
+ 
 * As marking for persistence is on a component boundary it is sufficient to record a relationship number, alone, as an identifier of a relationship within the component; these numbers are unique within a component.
 * As a UniqueId value (UUID) is used to identify serialized instances, it may be used to identify participant instances when reconstructing an association.
 
