@@ -92,6 +92,10 @@ Enhance the SQL grammar to support the 'LINK' statement syntax [ not yet researc
 Generate 'relate' methods which support re-establishing the 'paired' associations which currently represent associative relationships. +
 Create the method(s) which can interpret loaded SQL statements and invoke appropriate 'relate' methods. +
 
+Note on Packaging:
+The tool-sql::loader package is complex: it is proposed to separate association serialization in a new package - and move batch relate there. +
+The tool-core::architecture::relationship package could be integrated with classes package giving visibilty to the new reflexive. +
+
 === 7 Implementation Comments
 
 Using the relationship number alone in persisted association data is canonical, and architecture-independent. +
