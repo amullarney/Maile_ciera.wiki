@@ -39,7 +39,7 @@ So, a proposed implementation involves:
 * invoking these serializers to persist association data after all instance data has been persisted.
 * recovering persisted association UUID data after all instance data has been loaded.
 * enhancing the existing generated batch_relate functions to resolve UUIDs to references, reinstating each association link.
-* on load, identifying the relationship and the formalizing class is sufficient to select the appropriate relate method.
+* on load, identifying the relationship and knowledge of the 'chosen formalizing' class is sufficient to select the appropriate relate method.
 
 
 === 5 Design
