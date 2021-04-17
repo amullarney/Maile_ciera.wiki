@@ -39,8 +39,6 @@ So, a proposed implementation involves:
 * invoking these serializers to persist association data after all instance data has been persisted.
 * recovering persisted association UUID data after all instance data has been loaded.
 * enhancing the existing generated batch_relate functions to resolve UUIDs to references, reinstating each association link.
-* on load, identifying the relationship and knowledge of the 'chosen formalizing' class is sufficient to select the appropriate relate method.
-
 
 === 5 Design
 
@@ -72,6 +70,12 @@ Note: to avoid redundant serialization of selectors for participants in associat
 For ready identification of such cases while preparing selector serializers it is suggested that the two created instances of Relationship class [ tool-core::architecture::relationship ] be 'paired' using a reflexive association. Furthermore, the associative class should be chosen as the formalizer of each of the two associations ( This is, already, the case ). +
 In this way, the selectors for the associative participants will be ignored - they are not marked as formalizers. Furthermore, when the associative class selectors are chosen for serialization, the reflexive can be navigated to identify those participants allowing creation of a 3-identifier serializer to capture the complete associative relationship data. +
 As both associative selectors really refer to the same association, care must be taken not to create a second redundant serializer in each case. This can be avoided by only proceeding with selectors which navigate to a 'peer' relationship when the reflexive is navigated in the same direction as originally formalized, and rejecting any selector which discovers a 'peer' when the reflexive is successfully traversed in the opposite direction.
+
+The loader will:
+
+* Identify a Relationship by number.
+* Recognize the 'chosen formalizer' participating class, and, so reconstruct the name of the 'relate' method name, using the appropriate phrase.
+* Invoke the 'relate' method, using references retrieved from resolving UUIDs of deserialized instances.
 
 === 6 Work required
 
