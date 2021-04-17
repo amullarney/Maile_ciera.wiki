@@ -75,23 +75,25 @@ As both associative selectors really refer to the same association, care must be
 
 Decide on the format of serialized association data.
 Several are proposed; as of now, proof of concept leans toward:
+
 * LINK Rnumber ID2 ( self_UUID, referred_to_UUID )
 * LINK Rnumber ID3 ( self(associative)_UUID, participant1_UUID, participant2_UUID )
-Recognize, thus format respects the ordering of the UUIDs.
 
-Create the serializer/loader classes and the templates their render operations will use to emit serialized data.
-Add implementation code to create the serializer/loaders and associate them with the population loader used for instance data persistence.
-Add serialization render invocations to the population loader render operation.
-Add required imports to the generated loader reflecting the need to traverse some reference sets during serialization.
+Recognize, these formats respect the ordering of the UUIDs.
 
-Enhance the SQL grammar to support the 'LINK' statement syntax [ not yet researched ].
-Generate 'relate' methods which support re-establishing the 'paired' associations which currently represent associative relationships.
-Create the method(s) which can interpret loaded SQL statements and invoke appropriate 'relate' methods.
+Create the serializer/loader classes and the templates their render operations will use to emit serialized data. +
+Add implementation code to create the serializer/loaders and associate them with the population loader used for instance data persistence. +
+Add serialization render invocations to the population loader render operation. +
+Add required imports to the generated loader reflecting the need to traverse some reference sets during serialization. +
+
+Enhance the SQL grammar to support the 'LINK' statement syntax [ not yet researched ]. +
+Generate 'relate' methods which support re-establishing the 'paired' associations which currently represent associative relationships. +
+Create the method(s) which can interpret loaded SQL statements and invoke appropriate 'relate' methods. +
 
 === 7 Implementation Comments
 
-Using the relationship number alone in persisted association data is canonical, and architecture-independent.
-Persisting associative data as triplets is, likewise, architecture-independent.
+Using the relationship number alone in persisted association data is canonical, and architecture-independent. +
+Persisting associative data as triplets is, likewise, architecture-independent. +
 
 
 === 8 Acceptance Test
