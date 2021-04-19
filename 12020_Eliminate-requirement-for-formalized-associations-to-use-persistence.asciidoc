@@ -54,7 +54,9 @@ For M:M associations with an associative class, the references injected into the
 
 For M:M associations with no associative class, it will be necessary to emit an association table of reference pairs.
 
-Support for serializing this association data will require adding an Association serializer/loader class as a peer of Population Loader in tool-sql::loader. Currently, a selector representing one 'end' of an association is marked as a 'formalizer'. It is only necessary to serialize these instances to capture sufficient data to recreate all associations. These formalizer selectors may be single valued - when a representing 1:? end of an association. They may also be multi-valued ( a set ) when representing a M:? end - which is the case for a M:M with no associative class.
+Support for serializing this association data will require adding an Association serializer/loader class as a peer of Population Loader in tool-sql::loader. Participating classes are give 'selector' private attributes, representing one 'end' of each association.  These selectors may be single valued - when a representing 1:? end of an association. They may also be multi-valued ( a set ) when representing a M:? end - which is the case for a M:M with no associative class.
+
+It is only necessary to serialize these selector instances in one direction to capture sufficient data to recreate all associations. However, in order to correctly restore the association it is necessary to understand the ordering of serialized identifiers. For each association, one 'end' is deemed (based on various criteria) to be marked as the 'formalizer'. Preferentially, this selector is chosen for serialization: its owning class instance identifier is first in the serialization record. Should optimization of association traversal at some future point eliminate realization of the 'formalizer' side, it still must be possible to serialize. To allow for this possible case, when a 'non-formalizer' selector is encountered, the relationship class instance will be checked for the existence of a 'formalizer' selector; if none is found, then serialization must use this selector, taking care to emit the instance identifier of the other 'end' first in the data to preserve identifier ordering.
 
 The serializer/loader subtype instances will be constructed by iterating over selector instances related to each Model Class instance - probably in tool-sql::transform::transformClassInstanceLoaderSerializer as is now done for Attributes.
 
@@ -76,6 +78,7 @@ The loader will:
 * Identify a Relationship by number.
 * Recognize the 'chosen formalizer' participating class, and, so reconstruct the name of the 'relate' method name, using the appropriate phrase.
 * Invoke the 'relate' method, using references retrieved from resolving UUIDs of deserialized instances.
+* For decomposed associative relationships, generated methods will invoke both required simple 'relate' methods.
 
 === 6 Work required
 
