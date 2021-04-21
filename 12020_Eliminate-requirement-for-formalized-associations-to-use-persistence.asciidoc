@@ -95,6 +95,7 @@ Create the serializer/loader classes and the templates their render operations w
 Add implementation code to create the serializer/loaders and associate them with the population loader used for instance data persistence. +
 Add serialization render invocations to the population loader render operation. +
 Add required imports to the generated loader reflecting the need to traverse some reference sets during serialization. +
+Note: serialization of identifiers is now needed in two places - instance and association data; for this reason, it is proposed to make the serialization operation class based on the UniqueId attribute serializer, thus, available to association serializers.
 
 For deserialization: +
 Enhance the SQL grammar to support the 'LINK' statement syntax [ not yet researched ]. +
