@@ -19,7 +19,7 @@ On initial consideration it would appear that three avenues of exploration are w
 
 . Have the model compiler manufacture identifying and referential attributes as necessary so that associations appear as formalized to the rest of the code-generation flow.
 . Modify the persistence mechanism to obviate the need for formalization of associations.
-. Investigate 3rd-party support for Java persistence; Java Persistence API (JPA) appears interesting.
+. Investigate 3rd-party support for Java persistence; Java Persistence API (JPA) appears interesting. (Edit: not being considered at this time )
 
 Study of the existing persistence support mechanism indicates that the 2nd option above, may show promise.
 
@@ -58,7 +58,7 @@ Support for serializing this association data will require adding an Association
 
 It is only necessary to serialize these selector instances in one direction to capture sufficient data to recreate all associations. However, in order to correctly restore the association it is necessary to understand the ordering of serialized identifiers. For each association, one 'end' is deemed (based on various criteria) to be marked as the 'formalizer'. Preferentially, this selector is chosen for serialization: its owning class instance identifier is first in the serialization record. Should optimization of association traversal at some future point eliminate realization of the 'formalizer' side, it still must be possible to serialize. To allow for this possible case, when a 'non-formalizer' selector is encountered, the relationship class instance will be checked for the existence of a 'formalizer' selector; if none is found, then serialization must use this selector, taking care to emit the instance identifier of the other 'end' first in the data to preserve identifier ordering.
 
-The serializer/loader subtype instances will be constructed by iterating over selector instances related to each Model Class instance - probably in tool-sql::transform::transformClassInstanceLoaderSerializer as is now done for Attributes.
+The serializer/loader instances will be constructed by iterating over relationship class instances in tool-sql::transform::transformSQLLoader and invoking a transform operation to construct them.
 
 Each of the created association serializers render functions will be invoked by tool-sql::loader::PopulationLoader.render(); the t.populationloader template will include the rendered buffers after instance data rendering.
 
@@ -71,7 +71,8 @@ The serializers will:
 Note: to avoid redundant serialization of selectors for participants in associative relationships it is necessary that these be identifiable during the process of generating serializers. During transformation from the ooa metamodel, in transform::transformAssociation, associative relationships are decomposed into two instances of simple association, one each between the associative class and one of the participants. +
 For ready identification of such cases while preparing selector serializers it is suggested that the two created instances of Relationship class [ tool-core::architecture::relationship ] be 'paired' using a reflexive association. Furthermore, the associative class should be chosen as the formalizer of each of the two associations ( This is, already, the case ). +
 In this way, the selectors for the associative participants will be ignored - they are not marked as formalizers. Furthermore, when the associative class selectors are chosen for serialization, the reflexive can be navigated to identify those participants allowing creation of a 3-identifier serializer to capture the complete associative relationship data. +
-As both associative selectors really refer to the same association, care must be taken not to create a second redundant serializer in each case. This can be avoided by only proceeding with selectors which navigate to a 'peer' relationship when the reflexive is navigated in the same direction as originally formalized, and rejecting any selector which discovers a 'peer' when the reflexive is successfully traversed in the opposite direction.
+As both associative selectors really refer to the same association, care must be taken not to create a second redundant serializer in each case. This can be avoided by only proceeding with selectors which navigate to a 'peer' relationship when the reflexive is navigated in the same direction as originally formalized, and rejecting any selector which discovers a 'peer' when the reflexive is successfully traversed in the opposite direction. +
+As ordering of emitted instance IDs is critical, the case of a reflexive associative is special. Arbitrarily, the order of the two emitted instances of the same non-associative class will be determined by the lexical order of their relationship phrases. +
 
 The loader will:
 
@@ -98,27 +99,42 @@ Add required imports to the generated loader reflecting the need to traverse som
 Note: serialization of identifiers is now needed in two places - instance and association data; for this reason, it is proposed to make the serialization operation class based on the UniqueId attribute serializer, thus, available to association serializers.
 
 For deserialization: +
-Enhance the SQL grammar to support the 'LINK' statement syntax [ not yet researched ]. +
-Generate 'relate' methods which support re-establishing the 'paired' associations which currently represent associative relationships. +
-Create the method(s) which can interpret loaded SQL statements and invoke appropriate 'relate' methods. +
+Enhance the SQL grammar to support the 'LINK' statement syntax and generate a loader method which uses a switch based on association number. +
+Generate 'relate' method invocations for each link case which support re-establishing the represented relationships. +
 
 Note on Packaging: +
 The tool-sql::loader package is complex: it is proposed to separate association serialization in a new package - and move batch relate there. +
-The tool-core::architecture::relationship package could be integrated with classes package giving visibilty to the new reflexive. +
+The tool-core::architecture::relationship package could be integrated with classes package giving visibility to the new reflexive. +
 
 === 7 Implementation Comments
 
 Using the relationship number alone in persisted association data is canonical, and architecture-independent. +
 Persisting associative data as triplets is, likewise, architecture-independent. +
+The NonPersistentInstanceIds mark must not be used: links are sets of persisted instance UniqueIds. +
 
+The application SQL file does not include the architectural instance ids on which the proposed mechanism depends. An extra create method and constructor allow for loading to create instances with only attribute values as arguments, allowing the UniqueId to be initialized by the ModelInstance supertype. +
+( Note: for the degenerate case, where a class has no attributes, this extra create/constructor must be suppressed. ) +
+This mark will also determine whether batch_relate is required to re-instate associations - as in this case - or whether they will be re-instated by evaluation of LINK SQL statements. +
+
+A Subtype-Supertype association differs from others in that each Subtype becomes a formalizer; the Supertype is a participant class. This requires an 'inversion' of those roles in association serialization and loading. In particular, loading requires multiple 'if' tests within a single switch case. +
+
+Care must be taken in generation of serializer code to avoid duplicate definition of variables when handling reflexive associations. +
 
 === 8 Acceptance Test
+
+A simple test application has been used to verify the behavior for a variety of association types.
+Additionally, a version of Ciera has been satisfactorily compiled by itself and shown to execute correctly.
 
 
 === 9 User Documentation
 
+If the proposed modification to persistence of associations is deemed acceptable, it will be necessary to document the single mark required to build Ciera versions supporting the change. And to note that formalization of associations is no longer a requirement for persistence.
 
 === 10 Code Changes
+A new package: tool-sql::AssociationSerialzerLoader. +
+A new operation: tool-sql::transform::transformLinkSerializer. +
+Several additional template files in tool-sql::templates::loader ( and their duplicates ). +
+Additions/changes to tool-sql::loader::PopulationLoader.render(). +
 
 
 === 11 Document References
