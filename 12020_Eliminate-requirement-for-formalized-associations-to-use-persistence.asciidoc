@@ -112,7 +112,7 @@ Using the relationship number alone in persisted association data is canonical, 
 Persisting associative data as triplets is, likewise, architecture-independent. +
 The NonPersistentInstanceIds mark must not be used: links are sets of persisted instance UniqueIds. +
 
-The application SQL file does not include the architectural instance ids on which the proposed mechanism depends. An extra create method and constructor allow for loading to create instances with only attribute values as arguments, allowing the UniqueId to be initialized by the ModelInstance supertype. +
+The application SQL file does not include the architectural instance ids on which the proposed mechanism depends. An extra create method and constructor allow for loading to create instances with only attribute values as arguments, allowing the UniqueId to be initialized by the ModelInstance supertype. A mark is used to prevent the loader from expecting to retrieve an instance id on instance load. +
 ( Note: for the degenerate case, where a class has no attributes, this extra create/constructor must be suppressed. ) +
 This mark will also determine whether batch_relate is required to re-instate associations - as in this case - or whether they will be re-instated by evaluation of LINK SQL statements. +
 
