@@ -120,10 +120,13 @@ A Subtype-Supertype association differs from others in that each Subtype becomes
 
 Care must be taken in generation of serializer code to avoid duplicate definition of variables when handling reflexive associations. +
 
+The result of the load marking described above, is that the generated CoreSqlLoader uses batch_relate to restore associations, but serializes associations using LINK SQL statements with instance values of UniqueId. SqlSqlLoader is generated to invoke a loader link method with IDs as parameters. LINK serializers are also generated, but apparently unused.
+
+
 === 8 Acceptance Test
 
 A simple test application has been used to verify the behavior for a variety of association types.
-Additionally, a version of Ciera has been satisfactorily compiled by itself and shown to execute correctly.
+Additionally, an executable version of Ciera, which uses LINK persistence support, has satisfactorily compiled its own source code, producing an executable compiler which has been shown to execute correctly, compiling the test application which demonstrates persistence.
 
 
 === 9 User Documentation
