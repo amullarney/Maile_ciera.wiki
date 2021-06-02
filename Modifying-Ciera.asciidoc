@@ -1,0 +1,22 @@
+== Modifying Ciera
+
+=== Abstract
+
+This page describes the steps involved in making a functional modification to the Ciera model compiler. Writing this document is prompted by the imminent need to develop enhancements which address SI issues 11969, 11970 and 11971 to support client-server communications.
+
+=== Prerequisites
+
+This document presumes a knowledge of BridgePoint including the use of eGit, a knowledge of xtUML and some aquaintance with Java.
+
+=== First steps - and a caution
+
+Before making any functional change, it would be wise to verify that a functional Ciera can be built and tested.  This involves compiling the up-to  -date Ciera source code with the latest release and using the resulting executable to verify compilation of a test case which executes correctly. +
+In general, when using a compiler to build an executable version of itself great care must be taken to avoid overwriting the working executable with a new version which may not be error-free. Helpfully, the maven build process refuses to create a target ( the build output ) with the same identity as the compiler being used to build. +
+A suitable test case should be identified to verify the newly built compiler.
+
+=== Creating a Ciera build workspace
+
+In a suitable workspace clone the following from GitHub
+
+
+ 
