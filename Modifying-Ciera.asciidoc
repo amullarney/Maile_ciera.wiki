@@ -20,12 +20,12 @@ A suitable test case should be identified to verify the newly built compiler.
 
 In a suitable workspace clone the following from GitHub:
 
-https://github.com/xtuml/bridgepoint.git
-https://github.com/xtuml/mc.git
-A development fork of https://github.com/xtuml/ciera should be created in a separate repository and also cloned.
-In eGit, import the following projects:
-- from bridgepoint.git -> org.xtuml.bp.ui.marking
-- from mc.git -> mcooa
+https://github.com/xtuml/bridgepoint.git +
+https://github.com/xtuml/mc.git +
+A development fork of https://github.com/xtuml/ciera should be created in a separate repository and also cloned. +
+In eGit, import the following projects: +
+- from bridgepoint.git -> org.xtuml.bp.ui.marking +
+- from mc.git -> mcooa +
 - from ciera -> ciera, ciera/src/runtime, ciera/src/tool-core, ciera/src/tool-sql and ciera/src/tool-template.
 
 
