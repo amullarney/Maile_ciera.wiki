@@ -6,7 +6,9 @@ This page describes the steps involved in making a functional modification to th
 
 === Prerequisites
 
-This document presumes a knowledge of BridgePoint including the use of eGit, a knowledge of xtUML and some aquaintance with Java.
+This document presumes a knowledge of BridgePoint including the use of eGit, a knowledge of xtUML and some aquaintance with Java. +
+Development requires the The latest BridgePoint running on Linux with matching JDK. +
+
 
 === First steps - and a caution
 
@@ -16,7 +18,25 @@ A suitable test case should be identified to verify the newly built compiler.
 
 === Creating a Ciera build workspace
 
-In a suitable workspace clone the following from GitHub
+In a suitable workspace clone the following from GitHub:
+
+https://github.com/xtuml/bridgepoint.git
+https://github.com/xtuml/mc.git
+A development fork of https://github.com/xtuml/ciera should be created in a separate repository and also cloned.
+In eGit, import the following projects:
+- from bridgepoint.git -> org.xtuml.bp.ui.marking
+- from mc.git -> mcooa
+- from ciera -> ciera, ciera/src/runtime, ciera/src/tool-core, ciera/src/tool-sql and ciera/src/tool-template.
+
+
+=== Building a working model compiler
+
+The target version of the compiler to be built is specified in 5 pom.xml files:
+
+
+
+
+
 
 
  
