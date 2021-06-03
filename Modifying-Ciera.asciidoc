@@ -2,18 +2,19 @@
 
 === Abstract
 
-This page describes the steps involved in making a functional modification to the Ciera model compiler. Writing this document is prompted by the imminent need to develop enhancements which address SI issues 11969, 11970 and 11971 to support client-server communications.
+This page describes the steps involved in making a functional modification to the Ciera model compiler. This document is intended as a guide for anyone who intends to develop modifications or enhancements to Ciera.
 
 === Prerequisites
 
-This document presumes a knowledge of BridgePoint including the use of eGit, a knowledge of xtUML and some aquaintance with Java. +
-Development requires the The latest BridgePoint running on Linux with matching JDK. +
+This document presumes a knowledge of BridgePoint including the use of eGit, a knowledge of xtUML and some acquaintance with Java. +
+Development requires an up-to-date version of BridgePoint running on Linux with matching JDK. +
+It is expected that the reader has worked through https://github.com/xtuml/ciera/wiki/Jump_Start and has experience in compiling xtUML models with Ciera.
 
 
 === First steps - and a caution
 
 Before making any functional change, it would be wise to verify that a functional Ciera can be built and tested.  This involves compiling the up-to  -date Ciera source code with the latest release and using the resulting executable to verify compilation of a test case which executes correctly. +
-In general, when using a compiler to build an executable version of itself great care must be taken to avoid overwriting the working executable with a new version which may not be error-free. Helpfully, the maven build process refuses to create a target ( the build output ) with the same identity as the compiler being used to build. +
+In general, when using a compiler to build an executable version of itself great care must be taken to avoid overwriting the working executable with a new version which may not be error-free. As it happens, the maven build process refuses to create a target ( the build output ) with the same identity as the compiler being used to build. +
 A suitable test case should be identified to verify the newly built compiler.
 
 === Creating a Ciera build workspace
