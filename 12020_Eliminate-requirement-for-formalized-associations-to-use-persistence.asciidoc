@@ -129,6 +129,7 @@ The result of the load marking described above, is that the generated CoreSqlLoa
 
 A simple test application has been used to verify the behavior for a variety of association types.
 Additionally, an executable version of Ciera, which uses LINK persistence support, has satisfactorily compiled its own source code, producing an executable compiler which has been shown to execute correctly, compiling the test application which demonstrates persistence.
+A comprehensive test, https://github.com/amullarney/PersistenceTest/tree/12020_unformalizedTest, developed from the pei test code is waiting addition to the mctest suite when the POM files can be updated to a release version of Ciera which supports unformalized association persistence.
 
 
 === 9 User Documentation
