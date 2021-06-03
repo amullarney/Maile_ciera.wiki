@@ -33,7 +33,7 @@ In eGit, import the following projects: +
 === Building a working model compiler
 
 Consider making a new branch for this work, as files must be edited. +
-The target version of the compiler to be built is specified in 5 pom.xml files:
+The target version of the compiler to be built is specified in 6 pom.xml files:
 
 === Marking for new features
 
