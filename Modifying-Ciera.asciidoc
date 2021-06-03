@@ -6,9 +6,8 @@ This page describes the steps involved in making a functional modification to th
 
 === Prerequisites
 
-This document presumes a knowledge of BridgePoint including the use of eGit, a knowledge of xtUML and some acquaintance with Java. +
-Development requires an up-to-date version of BridgePoint running on Linux with matching JDK. +
-It is expected that the reader has worked through https://github.com/xtuml/ciera/wiki/Jump_Start and has experience in compiling xtUML models with Ciera.
+This document presumes a knowledge of BridgePoint including the use of eGit, a knowledge of xtUML and some acquaintance with Java. It is also expected that the reader has worked through https://github.com/xtuml/ciera/wiki/Jump_Start and has experience in compiling xtUML models with Ciera. +
+Development requires an up-to-date version of BridgePoint running on Linux with matching JDK, pyxtuml and maven. +
 
 
 === First steps - and a caution
