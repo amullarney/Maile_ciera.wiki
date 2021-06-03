@@ -14,7 +14,7 @@ Development requires an up-to-date version of BridgePoint running on Linux with 
 
 Before making any functional change, it would be wise to verify that a functional Ciera can be built and tested.  This involves compiling the up-to  -date Ciera source code with the latest release and using the resulting executable to verify compilation of a test case which executes correctly. +
 In general, when using a compiler to build an executable version of itself great care must be taken to avoid overwriting the working executable with a new version which may not be error-free. As it happens, the maven build process refuses to create a target ( the build output ) with the same identity as the compiler being used to build. +
-A suitable test case should be identified to verify the newly built compiler.
+A suitable test case should be identified to verify the newly built compiler. This test case should be verified for correct behavior using the current release version of Ciera before any modification.
 
 === Creating a Ciera build workspace
 
@@ -22,6 +22,7 @@ In a suitable workspace clone the following from GitHub:
 
 https://github.com/xtuml/bridgepoint.git +
 https://github.com/xtuml/mc.git +
+
 A development fork of https://github.com/xtuml/ciera should be created in a separate repository and also cloned. +
 In eGit, import the following projects: +
 - from bridgepoint.git -> org.xtuml.bp.ui.marking +
@@ -31,7 +32,10 @@ In eGit, import the following projects: +
 
 === Building a working model compiler
 
+Consider making a new branch for this work, as files must be edited. +
 The target version of the compiler to be built is specified in 5 pom.xml files:
+
+=== Marking for new features
 
 
 
