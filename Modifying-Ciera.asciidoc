@@ -41,11 +41,45 @@ By convention, these use a release version (n.n.0) in their dependencies, but a 
 This means: use release version n.n.0 to compile the source code, producing a preliminary n.n.1-SNAPSHOT executable (.jar) version.
 
 That being the case, executing 'mvn clean build' in {path}git/ciera/src will produce a local n.n.1-SNAPSHOT.jar compiler.
+( If the build does not complete, execute 'mvn install'; this may be required more than once )
 
 
 === Testing the newly built compiler
 
-Modify the test application to use this new compiler; verify that it has built correctly and behaves correctly:
+Modify the test application to use this new compiler; verify that it has built correctly and behaves correctly: +
+To do this, dependencies in the pom.xml for the test application must be modified to use the new SNAPSHOT compiler. +
+
+In <dependencies> locate the entry for ciera runtime and update the version: +
+      <groupId>io.ciera</groupId> +
+      <artifactId>runtime</artifactId> +
+      <version>n.n.1-SNAPSHOT</version> +
+
+Also, in <plugins> locate the entry for the maven plugin and update the version: +
+        <groupId>io.ciera</groupId> +
+        <artifactId>ciera-maven-plugin</artifactId> +
+        <version>n.n.1-SNAPSHOT</version> +
+
+To enable use of the SNAPSHOT compiler, insert the following in the pom.xml file: +
+  <repositories>
+    <repository>
+      <id>snapshots-repo</id>
+      <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+      <releases><enabled>false</enabled></releases>
+      <snapshots><enabled>true</enabled></snapshots>
+    </repository>
+  </repositories>
+  <pluginRepositories>
+    <pluginRepository>
+      <id>snapshots-repo</id>
+      <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+      <releases><enabled>false</enabled></releases>
+      <snapshots><enabled>true</enabled></snapshots>
+    </pluginRepository>
+  </pluginRepositories>
+
+With these changes, compile and verify the behavior of the chosen test application.
+
+
 
 
 
