@@ -79,6 +79,10 @@ To enable use of the SNAPSHOT compiler, insert the following in the pom.xml file
 
 With these changes, compile and verify the behavior of the chosen test application. +
 
+=== General information
+
+The various transform operations in tool-core map from the architecture-independent realization of a modeled application as delivered from the BridgePoint editor, to an particular architectural representation which is 'rendered' into executable code by populating templates with specific data taken from the architectural representation.
+
 === Marking for new features
 
 Unless the modification is a simple bug fix, it is likely that it will be used conditionally; this involves developing a 'mark' to selectively include or exclude the feature from the generated code. Read the user guide on marking.
