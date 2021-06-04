@@ -60,31 +60,32 @@ Also, in <plugins> locate the entry for the maven plugin and update the version:
         <version>n.n.1-SNAPSHOT</version> +
 
 To enable use of the SNAPSHOT compiler, insert the following in the pom.xml file: +
-  <repositories>
-    <repository>
-      <id>snapshots-repo</id>
-      <url>https://oss.sonatype.org/content/repositories/snapshots</url>
-      <releases><enabled>false</enabled></releases>
-      <snapshots><enabled>true</enabled></snapshots>
-    </repository>
-  </repositories>
-  <pluginRepositories>
-    <pluginRepository>
-      <id>snapshots-repo</id>
-      <url>https://oss.sonatype.org/content/repositories/snapshots</url>
-      <releases><enabled>false</enabled></releases>
-      <snapshots><enabled>true</enabled></snapshots>
-    </pluginRepository>
-  </pluginRepositories>
+  <repositories> +
+    <repository> +
+      <id>snapshots-repo</id> +
+      <url>https://oss.sonatype.org/content/repositories/snapshots</url> +
+      <releases><enabled>false</enabled></releases> +
+      <snapshots><enabled>true</enabled></snapshots> +
+    </repository> +
+  </repositories> +
+  <pluginRepositories> +
+    <pluginRepository> +
+      <id>snapshots-repo</id> +
+      <url>https://oss.sonatype.org/content/repositories/snapshots</url> +
+      <releases><enabled>false</enabled></releases> +
+      <snapshots><enabled>true</enabled></snapshots> +
+    </pluginRepository> +
+  </pluginRepositories> +
 
-With these changes, compile and verify the behavior of the chosen test application.
-
-
-
-
-
+With these changes, compile and verify the behavior of the chosen test application. +
 
 === Marking for new features
+
+Unless the modification is a simple bug fix, it is likely that it will be used conditionally; this involves developing a 'mark' to selectively include or exclude the feature from the generated code. Read the user guide on marking.
+
+=== Notes
+
+Be aware that any newly developed or edited java templates should be replicated in the appropriate folders in the 3 ciera compiler projects - tool-core, tool-sql, tool-template.
 
 
 
