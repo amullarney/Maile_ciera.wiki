@@ -12,7 +12,7 @@ Development requires an up-to-date version of BridgePoint running on Linux with 
 
 === First steps - and a caution
 
-Before making any functional change, it would be wise to verify that a functional Ciera can be built and tested.  This involves compiling the up-to  -date Ciera source code with the latest release and using the resulting executable to verify compilation of a test case which executes correctly. +
+Before making any functional change, it would be wise to verify that a functional Ciera can be built and tested.  This involves compiling the up-to-date Ciera source code with the latest release and using the resulting executable to verify compilation of a test case which executes correctly. +
 In general, when using a compiler to build an executable version of itself great care must be taken to avoid overwriting the working executable with a new version which may not be error-free. As it happens, the maven build process refuses to create a target ( the build output ) with the same identity as the compiler being used to build. +
 A suitable test case should be identified to verify the newly built compiler. This test case should be verified for correct behavior using the current release version of Ciera before any modification.
 
@@ -27,13 +27,28 @@ A development fork of https://github.com/xtuml/ciera should be created in a sepa
 In eGit, import the following projects: +
 - from bridgepoint.git -> org.xtuml.bp.ui.marking +
 - from mc.git -> mcooa +
-- from ciera -> ciera, ciera/src/runtime, ciera/src/tool-core, ciera/src/tool-sql and ciera/src/tool-template.
+- from ciera.git -> ciera, ciera/src/runtime, ciera/src/tool-core, ciera/src/tool-sql and ciera/src/tool-template.
 
 
 === Building a working model compiler
 
-Consider making a new branch for this work, as files must be edited. +
-The target version of the compiler to be built is specified in 6 pom.xml files:
+Examine the pom.xml files associated with the the cloned ciera projects in the development workspace; use Project Explorer to see them.
+There are 6 of them that are relevant:
+- one in src/ 
+- one in src/ciera_maven_plugin
+- One in each of the projects: src/runtime, src/tool-core, src/tool-sql, src/tool-template.
+By convention, these use a release version (n.n.0) in their dependencies, but a prospective (n.n.1-SNAPSHOT) version in artifactId & packaging.
+This means: use release version n.n.0 to compile the source code, producing a preliminary n.n.1-SNAPSHOT executable (.jar) version.
+
+That being the case, executing 'mvn clean build' in {path}git/ciera/src will produce a local n.n.1-SNAPSHOT.jar compiler.
+
+
+=== Testing the newly built compiler
+
+Modify the test application to use this new compiler; verify that it has built correctly and behaves correctly:
+
+
+
 
 === Marking for new features
 
