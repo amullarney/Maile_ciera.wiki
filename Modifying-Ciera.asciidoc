@@ -33,10 +33,10 @@ In eGit, import the following projects: +
 === Building a working model compiler
 
 Examine the pom.xml files associated with the the cloned ciera projects in the development workspace; use Project Explorer to see them.
-There are 6 of them that are relevant:
-- one in src/ 
-- one in src/ciera_maven_plugin
-- One in each of the projects: src/runtime, src/tool-core, src/tool-sql, src/tool-template.
+There are 6 of them that are relevant: +
+- one in src/ +
+- one in src/ciera_maven_plugin +
+- One in each of the projects: src/runtime, src/tool-core, src/tool-sql, src/tool-template. +
 By convention, these use a release version (n.n.0) in their dependencies, but a prospective (n.n.1-SNAPSHOT) version in artifactId & packaging.
 This means: use release version n.n.0 to compile the source code, producing a preliminary n.n.1-SNAPSHOT executable (.jar) version.
 
