@@ -40,7 +40,7 @@ There are 6 of them that are relevant: +
 By convention, these use a release version (n.n.0) in their dependencies, but a prospective (n.n.1-SNAPSHOT) version in artifactId & packaging.
 This means: use release version n.n.0 to compile the source code, producing a preliminary n.n.1-SNAPSHOT executable (.jar) version.
 
-That being the case, executing 'mvn clean build' in {path}git/ciera/src will produce a local n.n.1-SNAPSHOT.jar compiler.
+That being the case, executing 'mvn clean install' in {path}git/ciera/src will produce a local n.n.1-SNAPSHOT.jar compiler.
 ( If the build does not complete, execute 'mvn install'; this may be required more than once )
 
 
