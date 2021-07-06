@@ -32,7 +32,7 @@ In eGit, import the following projects: +
 
 === Building a working model compiler
 
-Examine the pom.xml files associated with the the cloned ciera projects in the development workspace; use Project Explorer to see them.
+Examine the pom.xml files associated with the imported Ciera projects in the development workspace; use Project Explorer to see them.
 There are 6 of them that are relevant: +
 - one in src/ +
 - one in src/ciera_maven_plugin +
